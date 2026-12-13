@@ -1,0 +1,38 @@
+<section class="band band--mist" id="signup">
+  <div class="wrap stack">
+    <h2>Be first in the bunch.</h2>
+    <p class="lede">Leave an email and we'll say when a grocer near you says yes.</p>
+    <form class="signup" id="signup-form" novalidate>
+      <label for="signup-email">Email address</label>
+      <div class="signup__row">
+        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="signup-msg" />
+        <button class="btn btn--ink" id="signup-submit" type="submit">Join the list</button>
+      </div>
+      <p class="signup__msg" id="signup-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById("signup-form");
+    var input = document.getElementById("signup-email");
+    var msg = document.getElementById("signup-msg");
+    if (!form || !input || !msg) return;
+    function say(kind, text) {
+      msg.dataset.kind = kind;
+      msg.textContent = text;
+      input.setAttribute("aria-invalid", kind === "error" ? "true" : "false");
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!v) return say("error", "Enter an email address to join the list.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return say("error", "That email address looks incomplete. Check it has an @ and a domain, like you@example.com.");
+      say("ok", "Thanks. This is a concept site, so nothing was sent.");
+    });
+    input.addEventListener("input", function () {
+      if (msg.dataset.kind === "error") say("", "");
+    });
+  })();
+</script>

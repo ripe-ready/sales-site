@@ -1,0 +1,19 @@
+---
+import Banana from "./Banana.astro";
+import Fn from "./Fn.astro";
+---
+
+<section class="band band--yellow" id="app">
+  <div class="wrap stack">
+    <h2>One button. It's a banana.</h2>
+    <p class="lede">The RipeReady app for Android. Press the banana and bananas are on their way.<Fn n={5} /></p>
+    <a class="btn btn--ink" href="ripeready.apk">Download for Android</a>
+    <p class="fine">Android 8 or later. Demo build.</p>
+    <svg class="app__phone" viewBox="0 0 260 520" role="img" aria-label="A phone showing a white screen with one banana on it">
+      <rect x="2" y="2" width="256" height="516" rx="44" fill="#1c1a14"></rect>
+      <rect x="12" y="12" width="236" height="496" rx="34" fill="#ffffff"></rect>
+      <circle cx="130" cy="30" r="5" fill="#1c1a14"></circle>
+      <Banana stage={5} x={45} y={170} width={170} height={170} />
+    </svg>
+  </div>
+</section>

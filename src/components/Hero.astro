@@ -1,0 +1,18 @@
+---
+import Banana from "./Banana.astro";
+import Fn from "./Fn.astro";
+---
+
+<section class="band hero" id="top">
+  <div class="wrap stack">
+    <h1>The Banana Box.</h1>
+    <p class="lede">Ripe on the day you eat it.<Fn n={1} /></p>
+    <div class="actions">
+      <a class="btn btn--ink" href="#signup">Sign up</a>
+      <a class="btn btn--outline" href="#app">Get the app</a>
+    </div>
+    <div class="hero__art">
+      <Banana stage={5} label="A ripe yellow banana" rotate={-8} />
+    </div>
+  </div>
+</section>

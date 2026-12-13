@@ -33,3 +33,7 @@ test-results/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Impeccable working files
+.impeccable/review/
+.impeccable/tmp/

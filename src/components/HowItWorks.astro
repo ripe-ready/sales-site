@@ -1,0 +1,25 @@
+---
+const steps = [
+  ["Tell us your week.", "How many bananas, on which days. Tuesday can be a two-banana day."],
+  ["We pick by stage.", "Suppliers keep separate lots by ripeness. Yours is chosen from several, on purpose."],
+  ["It's packed in three.", "Now, Next and Later travel in separate ventilated compartments, so the eager ones don't rush the rest."],
+  ["Your grocer delivers.", "The one you already use. RipeReady has no vans and wants none."],
+  ["You report back.", "Early, on time or late. The rules adjust by lot and by season."],
+];
+---
+
+<section class="band" id="how">
+  <div class="wrap stack">
+    <h2>Delivery apps decide when food arrives. RipeReady decides when it's ready to eat.</h2>
+    <ol class="steps">
+      {
+        steps.map(([title, detail]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

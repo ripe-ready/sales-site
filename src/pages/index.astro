@@ -1,21 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Week from "../components/Week.astro";
+import Windows from "../components/Windows.astro";
+import Avocados from "../components/Avocados.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Retailers from "../components/Retailers.astro";
+import AppBand from "../components/AppBand.astro";
+import SignUp from "../components/SignUp.astro";
+import Footer from "../components/Footer.astro";
 
-const greeting: string = "Hello, world!";
+const description =
+  "RipeReady is a concept sales page for The Banana Box and Avocados on Demand, produce subscriptions packed so fruit is ripe on the day you eat it. Scroll through a week of bananas, see the three eating windows, read the licensing offer for grocers, then sign up or get the Android app. It looks like a flagship phone launch page, with bananas.";
 ---
 
-<Layout title="Ready Ripe">
+<Layout title="RipeReady" description={description}>
+  <Nav />
   <main>
-    <h1>{greeting}</h1>
-    <p>Ready Ripe sales site.</p>
+    <Hero />
+    <Week />
+    <Windows />
+    <Avocados />
+    <HowItWorks />
+    <Retailers />
+    <AppBand />
+    <SignUp />
   </main>
+  <Footer />
 </Layout>
-
-<style>
-  main {
-    display: grid;
-    place-content: center;
-    min-height: 100vh;
-    text-align: center;
-  }
-</style>

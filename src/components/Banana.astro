@@ -1,0 +1,22 @@
+---
+import { peelColor, spotOpacity } from "../lib/ripeness";
+
+interface Props {
+  /** Colour stage, 1 (green) to 9 (overripe). */
+  stage?: number;
+  class?: string;
+  label?: string;
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  rotate?: number;
+}
+
+const { stage = 5, class: className, label, x, y, width, height, rotate } = Astro.props;
+const style = `--peel:${peelColor(stage)};--spots:${spotOpacity(stage).toFixed(2)}`;
+---
+
+<svg class:list={["banana", className]} viewBox="0 0 240 240" style={style} x={x} y={y} width={width} height={height} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <use href="#banana-shape" transform={rotate ? `rotate(${rotate} 120 120)` : undefined}></use>
+</svg>

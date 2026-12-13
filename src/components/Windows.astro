@@ -1,0 +1,41 @@
+---
+import Banana from "./Banana.astro";
+import Fn from "./Fn.astro";
+
+const windows = [
+  { name: "Eat Now", days: "Days 1–2", note: "Ready or nearly ready.", stage: 5 },
+  { name: "Eat Next", days: "Days 3–4", note: "Halfway there.", stage: 3.4 },
+  { name: "Eat Later", days: "Days 5–7", note: "Green, and in no hurry.", stage: 1.4 },
+];
+---
+
+<section class="band band--mist" id="windows">
+  <div class="wrap stack">
+    <h2>One box. Three speeds.</h2>
+    <p class="lede">Every Banana Box is packed in three eating windows, each in its own ventilated compartment.<Fn n={1} /></p>
+    <svg class="windows__box" viewBox="0 0 960 360" role="img" aria-label="A box with three compartments holding yellow, yellow-green and green bananas">
+      <rect x="6" y="6" width="948" height="348" rx="28" fill="var(--kraft)" stroke="var(--kraft-edge)" stroke-width="3"></rect>
+      {
+        windows.map((w, i) => (
+          <g transform={`translate(${28 + i * 306} 28)`}>
+            <rect width="292" height="304" rx="16" fill="#fbf8ee" stroke="var(--kraft-edge)" stroke-width="2" />
+            {[0, 1, 2, 3, 4].map((v) => <rect x={76 + v * 30} y="18" width="18" height="6" rx="3" fill="var(--kraft-edge)" opacity="0.55" />)}
+            <Banana stage={w.stage} x={18} y={52} width={210} height={210} />
+            <Banana stage={w.stage + 0.25} x={70} y={78} width={210} height={210} />
+          </g>
+        ))
+      }
+    </svg>
+    <ul class="windows__list">
+      {
+        windows.map((w) => (
+          <li>
+            <h3>{w.name}</h3>
+            <p class="windows__days">{w.days}</p>
+            <p>{w.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

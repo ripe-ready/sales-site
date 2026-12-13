@@ -1,0 +1,34 @@
+---
+import Fn from "./Fn.astro";
+
+const rows = [
+  ["Supplier standards", "Stage definitions, receiving checks, lot tracking and training."],
+  ["Packaging", "Pack specifications and customer storage labels."],
+  ["Software", "Consumption scheduling, fulfilment rules and feedback reporting."],
+  ["Quality assurance", "Audit checklist, service targets and exception handling."],
+  ["Consumer brands", "The Banana Box and Avocados on Demand."],
+];
+---
+
+<section class="band band--night" id="retailers">
+  <div class="wrap stack">
+    <h2>You deliver. We do the ripening maths.</h2>
+    <p class="lede">For grocers and delivery services. You keep the inventory, the picking and the vans. We license the rest.<Fn n={4} /></p>
+    <table class="licence">
+      <caption>The licensing package</caption>
+      <tbody>
+        {
+          rows.map(([name, detail]) => (
+            <tr>
+              <th scope="row">{name}{name === "Consumer brands" && <Fn n={2} />}</th>
+              <td>{detail}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="maths">
+      One household in a thousand, at $1.75 a month, is <em>$2.27 million a year</em>. From bananas alone.<Fn n={3} />
+    </p>
+  </div>
+</section>
