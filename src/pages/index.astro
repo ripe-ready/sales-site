@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const greeting: string = "Hello, world!";
+---
+
+<Layout title="Ready Ripe">
+  <main>
+    <h1>{greeting}</h1>
+    <p>Ready Ripe sales site.</p>
+  </main>
+</Layout>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+</style>
